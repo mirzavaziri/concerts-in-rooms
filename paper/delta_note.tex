@@ -1,0 +1,304 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Lay}{\mathcal{L}}
+\newcommand{\binomm}[2]{\binom{#1}{#2}}
+
+\title{Concerts in rooms of bounded capacity:\\ the cost of splitting every concert}
+
+\author{Madjid Mirzavaziri}
+\address{Department of Pure Mathematics, Ferdowsi University of Mashhad, Mashhad, Iran}
+\email{mirzavaziri@um.ac.ir, mirzavaziri@gmail.com}
+
+\author{Daniel Yaqubi}
+\address{Department of Computer Science, University of Torbat-e Jam, Torbat-e Jam, Iran}
+\email{yaqubi@tjamcaas.ac.ir, daniel\_yaqubi@yahoo.es}
+\thanks{Corresponding author: Daniel Yaqubi.}
+
+\date{Working draft, December 2026}
+
+\begin{document}
+
+\begin{abstract}
+$n$ musicians give concerts; in each concert some perform and the others listen, and a performer hears nobody.
+If the hall has room for $n-1$ people, every concert must be split into two nonempty rooms.
+Let $h(k)$ be the largest number of musicians who can all hear each other in $k$ split concerts, and
+$\delta(k)=\binom{k}{\lfloor k/2\rfloor}-h(k)$. We prove $1\le\delta(k)\le k\lfloor k/2\rfloor$, write $\delta(k)$ exactly
+as a missing-chain term plus a layer term, and prove $\delta(k)=\Omega(k^2)$ for several natural classes of schedules.
+By computer, $h(5),h(6),h(7)=5,10,21$ and $h(8)\ge 50$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Six musicians, each playing a different instrument, want to give a few concerts. In every concert some of them perform
+and the rest sit in the audience; while playing, a performer cannot listen to anybody else. How many concerts are needed
+until every musician has heard every other one? The answer is four, and the reason is Sperner's theorem: if we record
+for each musician the set of concerts in which he performs, then $x$ hears $y$ exactly when the set of $y$ is not
+contained in the set of $x$, so the sets must form an antichain. In general $n$ musicians need
+$s(n)=\min\{k:\binom{k}{\lfloor k/2\rfloor}\ge n\}$ concerts; in the language of the literature this is the minimum size of a
+completely separating system \cite{Dickson,Spencer}.
+
+The puzzle silently assumes that everybody fits into one hall. In this note the hall is smaller: it seats at most $n-1$
+people. Every concert must then be split, either into two rooms or by sending somebody out, and a listener only hears the
+performers in his own room. Splitting costs something, and the question of this note is how much. We show that the cost is
+never zero and never more than about $k^2/2$ musicians, that it is exactly zero only when there is room to spare in the
+Sperner bound, and that for the schedules one meets in practice it grows quadratically. The quantity $f(n,n-1)$, the
+minimum number of concerts with a hall of capacity $n-1$, is then $s(n)$ or $s(n)+1$, and the second value occurs exactly at
+the top of each Sperner window, in an interval whose length is $\delta(s(n))$.
+
+The general problem with rooms of any capacity $c$, its small values, the case $c=2$ and the upper bound
+$f(n,n-1)\le s(n)+1$ will be treated in the full paper; here we concentrate on the lower bound for $\delta(k)$, which turned
+out to be the heart of the matter.
+
+\section{The model and two basic facts}
+
+A \emph{schedule} with $k$ concerts for a set of musicians consists of a family $\F$ of subsets of $[k]$, one set $v_x$ for each
+musician $x$ (the concerts in which $x$ performs), and for every concert $t$ a partition of the musicians into two nonempty
+classes. Musician $x$ hears $y$ if there is $t\in v_y\setminus v_x$ such that $x$ and $y$ are in the same class at $t$; we
+require that every musician hears every other one. This is exactly the capacity $n-1$ problem: given rooms of size at most
+$n-1$ and possibly absent people, declare one room (or one absent person) to be the first class and everybody else the second,
+and let absent people listen. Merging rooms only adds pairs, and conversely each class has at most $n-1$ members. Distinct
+musicians have incomparable sets, so $\F$ is an antichain in the Boolean lattice $\B_k$. Write $h(k)$ for the largest possible
+$|\F|$, $w=w(k)=\binom{k}{\lfloor k/2\rfloor}$ and $\delta(k)=w-h(k)$. For a family $\F$ we also write $\delta_\F=w-|\F|$.
+
+For a concert $t$ let $G_t$ be the graph on $\F$ in which $x\sim y$ when $t\in v_x$, $t\notin v_y$ and
+$v_x\setminus\{t\}\subsetneq v_y$.
+
+\begin{lemma}\label{lem:Gt}
+In every schedule, adjacent vertices of $G_t$ are in the same class at concert $t$. Consequently each class of concert $t$ is a
+union of connected components of $G_t$, and $G_t$ is disconnected for every $t$.
+\end{lemma}
+
+\begin{proof}
+If $x\sim y$ then $v_x\setminus v_y=\{t\}$, so $t$ is the only concert in which $y$ can hear $x$.
+\end{proof}
+
+We call a musician $s$ \emph{isolated} at concert $t$ if it is an isolated vertex of $G_t$; a musician who is alone in his class at
+concert $t$ is isolated there. Let $\Lay_j$ denote the $j$-th layer of $\B_k$, and for $s\in\Lay_j$ let $N_t(s)$ be the set of
+neighbours of $s$ in $G_t$ that lie in $\Lay_j$ when $G_t$ is taken on the whole layer:
+$N_t(s)=\{s\setminus\{t\}\cup\{a\}:a\notin s\}$ if $t\in s$ and $N_t(s)=\{s\setminus\{b\}\cup\{t\}:b\in s\}$ if $t\notin s$.
+
+\begin{theorem}\label{thm:one}
+$\delta(k)\ge 1$ for every $k\ge 2$. In particular $f\bigl(\binom{s}{\lfloor s/2\rfloor},\binom{s}{\lfloor s/2\rfloor}-1\bigr)\ge s+1$.
+\end{theorem}
+
+\begin{proof}
+If $|\F|=w$ then, by the equality case of Sperner's theorem, $\F$ is a full middle layer $\Lay_m$. On a full layer $G_t$ is
+connected: two $m$-sets $x$ and $x\setminus\{b\}\cup\{c\}$ containing $t$ are joined through
+$x\setminus\{t\}\cup\{c\}$, and every set not containing $t$ is adjacent to one containing $t$. This contradicts
+Lemma~\ref{lem:Gt}.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+For $k\ge 5$, $\delta(k)\le k\lfloor k/2\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Let $m=\lfloor k/2\rfloor$, work in $\mathbb Z_k$ and let $z_t=\{t+2,\dots,t+m+1\}$. In concert $t$ the musician $z_t$ forms
+a class by himself and everybody else forms the other class. The $z_t$ are distinct and $t\notin z_t$. Since every musician
+is alone at most once, a pair $(x,y)$ with $x$ listening to $y$ is lost only if $v_y\setminus v_x=\{t\}$ with $x=z_t$, that
+is, only if $y\in D=\bigcup_t N_t(z_t)$. Two cyclic intervals of length $m$ meet in $m-1$ points only when they are shifted
+by one, and $z_{t-1}\setminus z_t=\{t+1\}$, $z_{t+1}\setminus z_t=\{t+m+2\}\ne\{t\}$ for $k\ge5$; hence no $z_t$ lies in $D$.
+The family $\Lay_m\setminus D$ with these classes is a schedule, and $|D|\le km$.
+\end{proof}
+
+\section{Missing chains and the price of a layer}
+
+Give a musician in layer $j$ the weight $\omega_j=w/\binom{k}{j}\ge 1$. Let $\mu(\F)$ be the proportion of maximal chains of
+$\B_k$ that contain no member of $\F$.
+
+\begin{lemma}\label{lem:decomp}
+For every antichain $\F\subseteq\B_k$,
+\[
+\delta_\F \;=\; w\,\mu(\F)\;+\;\sum_{x\in\F}\bigl(\omega_{|v_x|}-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+A maximal chain meets $\F$ at most once, and exactly $k!/\binom{k}{j}$ maximal chains pass through a given $j$-set. Hence
+$\sum_{x}1/\binom{k}{|v_x|}=1-\mu(\F)$; multiply by $w$ and subtract $|\F|$.
+\end{proof}
+
+We call the first term the \emph{slack} and the second the \emph{layer price}. The layer price of a single musician is
+small near the middle and large far from it; for example
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+layer & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$k=7$ & 4 & 0.67 & 0 & 0 & 0.67 & 4 & --\\
+$k=8$ & 7.75 & 1.5 & 0.25 & 0 & 0.25 & 1.5 & 7.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+So a musician who sits next to the middle is almost free as far as the price is concerned; what he really costs is slack.
+When $\F$ lies in two consecutive layers $\Lay_m\cup\Lay_{m+1}$, every maximal chain uses exactly one edge of the inclusion
+graph $M$ between these layers, each edge carrying the same number of chains, so the slack equals
+$E_0\,w/\bigl(\binom km (k-m)\bigr)$, where $E_0$ is the number of edges of $M$ with neither end in $\F$. For $k=2m+1$ this
+is $E_0/(m+1)$.
+
+On the optimal schedule with $21$ musicians and $7$ concerts found by computer (Section~\ref{sec:data}) the decomposition reads
+$14=14+0$: eighteen musicians sit in layer $3$, three in layer $4$, the price is zero, and twelve of the seventeen missing
+$3$-sets are just the shadow of the three musicians in layer $4$.
+
+\section{Lower bounds for the slack}
+
+\begin{lemma}\label{lem:overlap}
+Let $s,s'\in\Lay_m$ and $t\ne t'$. Then $|N_t(s)\cap N_{t'}(s')|\le 2$ unless $s\triangle s'=\{t,t'\}$, and in that case
+$|N_t(s)\cap N_{t'}(s')|\le \max(m,k-m)-1$.
+\end{lemma}
+
+\begin{proof}
+If $r$ is in both sets then $r\triangle s=\{t,x\}$, $r\triangle s'=\{t',y\}$ and $s\triangle s'=\{t,x\}\triangle\{t',y\}$.
+If $s=s'$ then $x=t'$, $y=t$ and $r=s\triangle\{t,t'\}$ is unique. If $|s\triangle s'|=4$ the four letters are distinct and
+$\{x,y\}=s\triangle s'\setminus\{t,t'\}$, which leaves two possibilities. If $|s\triangle s'|\ge 6$ there is no $r$. Let
+$s\triangle s'=\{p,q\}$. If $x=t'$ or $y=t$ then again $r=s\triangle\{t,t'\}$. Otherwise $x=y$, so $\{t,t'\}=\{p,q\}$,
+which is the excluded case; there a direct computation gives $N_t(s)\cap N_{t'}(s')=\{s\setminus\{t\}\cup\{a\}:a\notin s,\
+a\ne t'\}$ or $\{s\setminus\{b\}\cup\{t\}:b\in s\setminus\{t'\}\}$, of sizes $k-m-1$ and $m-1$.
+\end{proof}
+
+\begin{theorem}\label{thm:watkins}
+If a schedule has all its musicians in one layer $\Lay_j$, then $|\Lay_j\setminus\F|\ge\min(j,k-j)$. In particular such a
+schedule has $\delta_\F\ge\lfloor k/2\rfloor$.
+\end{theorem}
+
+\begin{proof}
+On the full layer, $G_t$ is isomorphic to the inclusion graph between levels $j-1$ and $j$ of $\B_{k-1}$ (remove $t$ from the sets
+containing it). This graph is connected and edge-transitive, so by a theorem of Watkins \cite{Watkins} its vertex
+connectivity equals its minimum degree $\min(j,k-j)$. By Lemma~\ref{lem:Gt}, $\Lay_j\setminus\F$ separates it.
+\end{proof}
+
+\begin{theorem}\label{thm:onelayer}
+Suppose all musicians lie in a middle layer $\Lay_m$ and in every concert the smaller class has at most $\mu$ members.
+Put $a=\min(m,k-m)$, $\alpha=a-\mu+1\ge 1$ and $\beta=\max(m,k-m)-1$. Then
+\[
+\delta_\F\;\ge\;\frac{k\,\alpha^2}{\alpha+2(k-1)+\beta(\mu-1)}.
+\]
+For fixed $\mu$ this is $\bigl(1+o(1)\bigr)\,k^2/\bigl(2(\mu+4)\bigr)$.
+\end{theorem}
+
+\begin{proof}
+Let $S_t$ be the smaller class of concert $t$, choose $s_t\in S_t$ and let $A_t=N_t(s_t)\setminus S_t$. Every member of
+$N_t(s_t)$ that belongs to $\F$ is joined to $s_t$ in $G_t$ and therefore lies in $S_t$, so $A_t\subseteq\Lay_m\setminus\F$
+and $|A_t|\ge\alpha$. Call $t\ne t'$ a bad pair if $s_t\triangle s_{t'}=\{t,t'\}$. Then
+$s_{t'}=s_t\triangle\{t,t'\}\in N_t(s_t)\cap\F\subseteq S_t\setminus\{s_t\}$, and different $t'$ give different sets, so every
+$t$ has at most $\mu-1$ bad partners. By Lemma~\ref{lem:overlap},
+$\sum_{t\ne t'}|A_t\cap A_{t'}|\le 2k(k-1)+\beta k(\mu-1)$. Counting the multiplicity $d(r)$ of each $r$ in the sets $A_t$ and
+using the Cauchy--Schwarz inequality,
+\[
+\Bigl|\bigcup_t A_t\Bigr|\ \ge\ \frac{\bigl(\sum_t|A_t|\bigr)^2}{\sum_{t,t'}|A_t\cap A_{t'}|}
+\ \ge\ \frac{(k\alpha)^2}{k\alpha+2k(k-1)+\beta k(\mu-1)},
+\]
+since the middle expression increases with $\sum_t|A_t|\ge k\alpha$.
+\end{proof}
+
+The construction of Theorem~\ref{thm:upper} is of exactly this kind ($\mu=1$), so within one-layer schedules with small
+minorities $\delta$ is of order $k^2$.
+
+We now let the musicians use both middle layers when $k=2m+1$ is odd. Write $\F=A\cup B$ with $A\subseteq\Lay_m$,
+$B\subseteq\Lay_{m+1}$ and $\partial B\subseteq\Lay_m$ for the shadow of $B$. Complementing all sets maps schedules to schedules
+(it reverses who hears whom, and all pairs are required) and exchanges the two layers, so we may assume $|B|\le|A|$. Since
+$\partial B\cap A=\emptyset$,
+\begin{equation}\label{eq:twolayer}
+\delta_\F=|\Lay_m\setminus A|-|B|\ \ge\ \bigl(|\partial B|-|B|\bigr)+\bigl|(\Lay_m\setminus A)\setminus\partial B\bigr|.
+\end{equation}
+
+\begin{theorem}\label{thm:mixing}
+Let $k=2m+1$, $m\ge 2$, and let $\F=A\cup B$ be any antichain in $\Lay_m\cup\Lay_{m+1}$ with $m+2\le|B|\le|A|$. Then
+\[
+\delta_\F\ \ge\ \min\Bigl\{\tfrac{(m+2)(m-1)}{2},\ \tfrac{\ln 2}{2(m+1)}\binom{2m}{m}\Bigr\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $|B|=\binom{x}{m+1}$ with real $x\ge m+2$. Lov\'asz's form of the Kruskal--Katona theorem \cite{Lovasz} gives
+$|\partial B|\ge\binom xm$, so by \eqref{eq:twolayer}
+$\delta_\F\ge\binom xm-\binom x{m+1}=\binom xm\frac{2m+1-x}{m+1}=:g(x)$. The function $\log g$ is concave on $(m,2m+1)$, so on
+$[m+2,2m]$ the minimum of $g$ is attained at an endpoint, giving $(m+2)(m-1)/2$ or $\binom{2m}{m}/(m+1)$. If $x>2m$ we use
+$|B|\le w/2$: the derivative of $\log\binom{x}{m+1}$ is at most $(m+1)/m$ there, so $2m+1-x\ge m\ln 2/(m+1)\ge(\ln 2)/2$ and
+$g(x)\ge\binom{2m}{m}\ln 2/(2(m+1))$.
+\end{proof}
+
+Note that Theorem~\ref{thm:mixing} uses no schedule at all: an antichain that really uses both middle layers is already
+quadratically far from the Sperner bound. The cheap way to use the second layer is to put only a few musicians there.
+
+\begin{theorem}\label{thm:fewupper}
+Let $k=2m+1$ and $\F=A\cup B\subseteq\Lay_m\cup\Lay_{m+1}$ be a schedule with $|B|\le m+1$ in which every smaller class has
+at most $\mu$ members. If at least $k'$ concerts have a smaller class meeting $A$, then
+\[
+\delta_\F\ \ge\ \frac12\cdot\frac{k'\,\alpha^2}{\alpha+2(k'-1)+\beta(\mu-1)}
+\]
+with $\alpha=m-\mu+1$ and $\beta=m$.
+\end{theorem}
+
+\begin{proof}
+Two $(m+1)$-sets have at most one common $m$-subset, so $|\partial B|\ge(m+1)|B|-\binom{|B|}2\ge 2|B|$. Run the argument of
+Theorem~\ref{thm:onelayer} over the $k'$ concerts with $s_t\in S_t\cap A$; the sets $A_t$ lie in $\Lay_m\setminus A$ and
+their union $U$ satisfies the displayed bound. By \eqref{eq:twolayer},
+$\delta_\F\ge|U\setminus\partial B|+|\partial B|-|B|\ge|U\setminus\partial B|+|\partial B|/2\ge|U|/2$.
+\end{proof}
+
+\begin{remark}
+The case left open in Theorems~\ref{thm:mixing} and \ref{thm:fewupper} is a schedule in which most concerts are split by one of
+the few musicians of $B$. Such a musician $s$ costs about $m$ by \eqref{eq:twolayer} (his shadow), but a priori could serve
+several concerts. If $s$ is alone at two concerts $p,q\in s$, then no set $s\setminus\{p,q\}\cup\{c\}$ can hear $s$, which
+removes $m$ further sets; if $s$ is alone at a concert $t\notin s$, then all $\binom{m+1}2$ sets
+$s\setminus\{b,b'\}\cup\{t\}$ are missing. We expect that these extra losses, which can only be covered by shadows of other
+members of $B$, again give a quadratic bound. In the computed optimum for $k=7$ each of the three musicians of layer $4$ is
+alone in exactly one concert, as this analysis predicts.
+\end{remark}
+
+\begin{conjecture}
+$\delta(k)=\Theta(k^2)$.
+\end{conjecture}
+
+\section{Computations}\label{sec:data}
+
+The values below were obtained with exhaustive searches (C) for $k\le 6$ and with a SAT encoding solved by kissat for $k=7$;
+for $N=22$ the formula, with sound lex-leader symmetry breaking, is unsatisfiable, the DRAT proof was checked with drat-trim,
+and an independently written second encoding agrees. The lower bound for $k=8$ comes from schedules invariant under a
+fixed-point-free involution of the concerts, found by SAT and verified independently. Code and certificates are available in
+the accompanying repository.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$k$ & 5 & 6 & 7 & 8\\
+\midrule
+$w(k)$ & 10 & 20 & 35 & 70\\
+$h(k)$ & 5 & 10 & 21 & $\ge 50$\\
+$\delta(k)$ & 5 & 10 & 14 & $\le 20$\\
+$k\lfloor k/2\rfloor$ & 10 & 18 & 21 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+Deleting a musician can leave concert $t$ unsplit only if he is alone in his class at $t$, and at most $2k$ musicians are in
+that position; so a schedule with more than $2k$ musicians always has a musician whose deletion leaves a schedule, and
+$h(k)\ge N$ implies $f(n,n-1)\le k$ for $2k<n\le N$. Together with the upper bound $f(n,n-1)\le s(n)+1$ for $n\ge 7$ of the
+full paper this gives, for $k=s(n)\ge 7$: $f(n,n-1)=s(n)$ when $n\le h(k)$, and $f(n,n-1)=s(n)+1$ when $h(k)<n\le w(k)$.
+
+\begin{thebibliography}{9}
+\bibitem{Dickson} T. J. Dickson, On a problem concerning separating systems of a finite set,
+\emph{J. Combin. Theory} 7 (1969), 191--196.
+\bibitem{Lovasz} L. Lov\'asz, \emph{Combinatorial Problems and Exercises}, North-Holland, 1979, Problem 13.31.
+\bibitem{Spencer} J. Spencer, Minimal completely separating systems, \emph{J. Combin. Theory} 8 (1970), 446--447.
+\bibitem{Watkins} M. E. Watkins, Connectivity of transitive graphs, \emph{J. Combin. Theory} 8 (1970), 23--29.
+\end{thebibliography}
+
+\end{document}
