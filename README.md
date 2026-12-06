@@ -1,5 +1,7 @@
 # Concerts in rooms of bounded capacity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24893214.svg)](https://doi.org/10.5281/zenodo.24893214)
+
 Code, SAT encodings and certificates for the paper
 
 > M. Mirzavaziri and D. Yaqubi, *Concerts in rooms of bounded capacity* (working draft).
@@ -58,6 +60,10 @@ python3 verify_construct.py 7 9                                                 
 ```
 
 Python 3 (NumPy, SciPy, NetworkX for some scripts) and a C compiler are enough; any DIMACS SAT solver works for `sat_h.py`.
+
+## Citing
+
+Code (v0.1.0): [doi:10.5281/zenodo.24893214](https://doi.org/10.5281/zenodo.24893214). DRAT certificate for `h(7) < 22`: [doi:10.5281/zenodo.24892726](https://doi.org/10.5281/zenodo.24892726).
 
 ## License
 
