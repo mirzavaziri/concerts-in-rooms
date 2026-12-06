@@ -1,0 +1,14 @@
+{
+  "title": "Concerts in rooms of bounded capacity: code, SAT encodings and verified schedules",
+  "upload_type": "software",
+  "description": "Code accompanying the paper <i>Concerts in rooms of bounded capacity</i> by M. Mirzavaziri and D. Yaqubi: exhaustive searches for f(n,c), SAT encodings with independent verifiers for h(k) (the largest number of musicians served by k split concerts), symmetry breaking, constructions, local-search and MILP models, and verified schedules for h(5)=5, h(6)=10, h(7)=21 and h(8)>=50.",
+  "creators": [
+    {"name": "Mirzavaziri, Madjid", "affiliation": "Ferdowsi University of Mashhad"},
+    {"name": "Yaqubi, Daniel", "affiliation": "University of Torbat-e Jam"}
+  ],
+  "license": "MIT",
+  "keywords": ["completely separating systems", "Sperner theory", "LYM inequality", "SAT", "DRAT", "combinatorial design", "Boolean lattice"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24892726", "relation": "references", "scheme": "doi"}
+  ]
+}
