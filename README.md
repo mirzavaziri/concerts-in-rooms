@@ -44,7 +44,8 @@ For `c = n-1` every concert must be split into two nonempty classes. `h(k)` is t
 
 The SAT runs for `k = 7, 8` (kissat 4.0.4, drat-trim, a second independent encoding and lex-leader symmetry breaking)
 were made on a separate server; their scripts are added in `sat/`, and the DRAT proof for `h(7) < 22` (about 196 MB) is
-archived on Zenodo with its SHA-256 hash.
+archived on Zenodo with its SHA-256 hash:
+[doi:10.5281/zenodo.24892726](https://doi.org/10.5281/zenodo.24892726).
 
 ## Quick start
 
