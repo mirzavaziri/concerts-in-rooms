@@ -1,0 +1,23 @@
+s SATISFIABLE
+n=21 verified=True (ok)
+  person [0, 1, 2] classes 0000000
+  person [0, 1, 3] classes 0000001
+  person [0, 1, 4] classes 0000000
+  person [0, 1, 5] classes 0000000
+  person [0, 2, 3] classes 0000000
+  person [0, 2, 4] classes 0000010
+  person [0, 2, 6] classes 0000000
+  person [0, 3, 5] classes 0000000
+  person [1, 2, 6] classes 0000000
+  person [1, 3, 4] classes 0000000
+  person [1, 4, 6] classes 0000000
+  person [2, 3, 4] classes 0000000
+  person [2, 3, 5] classes 0100000
+  person [2, 3, 6] classes 0000000
+  person [2, 4, 6] classes 0000000
+  person [2, 5, 6] classes 0000000
+  person [3, 4, 5] classes 0000000
+  person [3, 4, 6] classes 1000000
+  person [0, 4, 5, 6] classes 0000100
+  person [1, 2, 4, 5] classes 0010000
+  person [1, 3, 5, 6] classes 0001000

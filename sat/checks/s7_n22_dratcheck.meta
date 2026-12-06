@@ -1,0 +1,2 @@
+start 2026-12-06T11:48:04+00:00 cmd: ../tools/drat-trim/drat-trim /root/research/musicians/runs/s7_n22.cnf /root/research/musicians/runs/s7_n22.drat -t 28000
+end 2026-12-06T11:53:12+00:00 rc=0 wall=308s
