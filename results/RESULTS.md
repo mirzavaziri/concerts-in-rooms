@@ -27,3 +27,6 @@ n=8: 14 12  8  7  6  6  5
 | h(k) | 5 | 10 | 21 | >= 50 | >= 100 |
 | delta(k) | 5 | 10 | 14 | <= 20 | <= 26 |
 | method | exhaustive (C) | exhaustive (C) + SAT | SAT, DRAT-checked UNSAT at 22 | SAT (invariant schedules) | local search |
+
+The DRAT certificate for h(7) < 22 (unsatisfiability at N = 22) is archived at
+https://doi.org/10.5281/zenodo.24892726.
